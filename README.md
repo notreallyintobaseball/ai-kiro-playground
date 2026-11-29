@@ -9,13 +9,13 @@ Pede scans the Python files in one or more project folders and collects the docs
 Pede is installed directly from Git.
 
 ```bash
-pip install git+https://github.com/notreallyintobaseball/ai-kiro-playground.git
+pip install git+https://github.com/notreallyintobaseball/pede.git
 ```
 
 To install a specific branch, tag or commit, append it after an `@`:
 
 ```bash
-pip install git+https://github.com/notreallyintobaseball/ai-kiro-playground.git@main
+pip install git+https://github.com/notreallyintobaseball/pede.git@main
 ```
 
 Requires Python 3.9 or later.
