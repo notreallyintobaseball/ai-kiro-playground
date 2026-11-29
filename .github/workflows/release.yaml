@@ -37,6 +37,22 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Check pyproject.toml version matches branch version
+        env:
+          BRANCH_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          project_version="$(python3 - <<'PY'
+          import tomllib
+
+          with open("pyproject.toml", "rb") as file:
+              print(tomllib.load(file)["project"]["version"])
+          PY
+          )"
+          if [[ "$project_version" != "$BRANCH_VERSION" ]]; then
+            echo "::error file=pyproject.toml::Version in pyproject.toml ($project_version) does not match the version in branch name ($BRANCH_VERSION)."
+            exit 1
+          fi
+
       - name: Skip if release already exists
         id: existing
         run: |
