@@ -70,7 +70,7 @@ class PaymentError(Exception):
 
 Releases are created by the `release` GitHub workflow (`.github/workflows/release.yaml`). Pushing a branch named `releases/<version>` publishes a release for that version.
 
-1. Make sure the changes to release are on `main`.
+1. Make sure the changes to release are on `main`, and that `version` in `pyproject.toml` is set to the version being released.
 2. Create a branch from `main` named `releases/<version>`, where `<version>` is a semantic version without a `v` prefix, for example `0.2.0`, or `1.0.0-rc.1` for a pre-release:
 
    ```bash
@@ -88,6 +88,7 @@ Releases are created by the `release` GitHub workflow (`.github/workflows/releas
 The workflow then:
 
 - Validates the version in the branch name. Names such as `releases/v0.2.0` or `releases/0.2` fail the workflow.
+- Checks that the version in the branch name matches `version` in `pyproject.toml`. A mismatch fails the workflow.
 - Generates the release notes with [git-cliff](https://git-cliff.org), using `cliff.toml`, from the commits since the previous release tag.
 - Creates a GitHub release with the tag `v<version>` on the pushed commit. Versions with a pre-release suffix are marked as pre-releases.
 
