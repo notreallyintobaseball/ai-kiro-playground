@@ -15,10 +15,10 @@ class GetExceptionDocstringsTest(unittest.TestCase):
         self.addCleanup(self._tmp.cleanup)
         self.root = Path(self._tmp.name)
 
-    def _write_module(self, source: str) -> str:
+    def _write_module(self, source: str) -> Path:
         path = self.root / "module.py"
         path.write_text(textwrap.dedent(source), encoding="utf-8")
-        return str(path)
+        return path
 
     def test_returns_docstring_of_builtin_derived_exception(self) -> None:
         path = self._write_module(
@@ -124,7 +124,7 @@ class GetExceptionDocstringsTest(unittest.TestCase):
 
     def test_missing_file_raises_file_not_found(self) -> None:
         with self.assertRaises(FileNotFoundError):
-            get_exception_docstrings(str(self.root / "missing.py"))
+            get_exception_docstrings(self.root / "missing.py")
 
     def test_invalid_syntax_raises_syntax_error(self) -> None:
         path = self._write_module("class Broken(:\n")

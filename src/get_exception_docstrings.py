@@ -1,8 +1,9 @@
 import ast
 import builtins
+from pathlib import Path
 
 
-def get_exception_docstrings(module_path: str) -> list[str]:
+def get_exception_docstrings(module_path: Path) -> list[str]:
     """Return the docstrings of exception classes defined in a Python module file.
 
     The file is parsed with ``ast`` and never imported or executed. A class is
@@ -10,8 +11,7 @@ def get_exception_docstrings(module_path: str) -> list[str]:
     another exception class defined earlier in the same file. Exceptions
     without a docstring are skipped.
     """
-    with open(module_path, encoding="utf-8") as file:
-        tree = ast.parse(file.read(), filename=module_path)
+    tree = ast.parse(module_path.read_text(encoding="utf-8"), filename=str(module_path))
 
     builtin_exceptions = {
         name
