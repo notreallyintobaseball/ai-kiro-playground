@@ -65,3 +65,38 @@ class PaymentError(Exception):
 - Only classes that inherit from a built-in exception, or from another exception defined earlier in the same file, are detected.
 - Exceptions without a docstring are skipped.
 - A file with a syntax error raises `SyntaxError`.
+
+## Releasing
+
+Releases are created by the `release` GitHub workflow (`.github/workflows/release.yaml`). Pushing a branch named `releases/<version>` publishes a release for that version.
+
+1. Make sure the changes to release are on `main`.
+2. Create a branch from `main` named `releases/<version>`, where `<version>` is a semantic version without a `v` prefix, for example `0.2.0`, or `1.0.0-rc.1` for a pre-release:
+
+   ```bash
+   git checkout main
+   git pull
+   git checkout -b releases/0.2.0
+   ```
+
+3. Push the branch:
+
+   ```bash
+   git push -u origin releases/0.2.0
+   ```
+
+The workflow then:
+
+- Validates the version in the branch name. Names such as `releases/v0.2.0` or `releases/0.2` fail the workflow.
+- Generates the release notes with [git-cliff](https://git-cliff.org), using `cliff.toml`, from the commits since the previous release tag.
+- Creates a GitHub release with the tag `v<version>` on the pushed commit. Versions with a pre-release suffix are marked as pre-releases.
+
+If a release with the same tag already exists, the workflow does nothing. To correct a release, delete the release and its tag on GitHub, then re-run the workflow from the Actions tab.
+
+To preview the release notes locally, install git-cliff (for example `pip install git-cliff`) and run:
+
+```bash
+git cliff --unreleased --tag v0.2.0
+```
+
+Commit messages that follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `docs:` and so on) are grouped by type in the notes. Other commits are listed under "Other".
