@@ -4,13 +4,6 @@ from get_exception_docstrings import get_exception_docstrings
 from python_module_locator import python_module_locator
 
 
-class FooError(Exception):
-    """this is my docstring"""
-
-    def __init__(self) -> None:
-        super().__init__("this is fooerror message")
-
-
 class Pede:
     def __init__(self, project_folder_paths: list[Path]) -> None:
         self.project_folder_paths = project_folder_paths
