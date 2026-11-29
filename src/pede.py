@@ -1,5 +1,17 @@
-class FooError(Exception):
-    """this is my docstring"""
+from pathlib import Path
 
-    def __init__(self) -> None:
-        super().__init__("this is fooerror message")
+from get_exception_docstrings import get_exception_docstrings
+from python_module_locator import python_module_locator
+
+
+class Pede:
+    def __init__(self, project_folder_paths: list[Path]) -> None:
+        self.project_folder_paths = project_folder_paths
+
+    def extract(self) -> list[str]:
+        """Return the exception docstrings found in all modules of the project folders."""
+        docstrings: list[str] = []
+        for folder in self.project_folder_paths:
+            for module_path in python_module_locator(folder):
+                docstrings.extend(get_exception_docstrings(module_path))
+        return docstrings
